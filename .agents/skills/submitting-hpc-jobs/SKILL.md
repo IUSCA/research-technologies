@@ -314,6 +314,15 @@ job's working directory.
 - **Data a group shares across jobs:** Slate-Project (KB0022586).
 - **Node-local temporary files:** Quartz nodes have 1.7 TB of `/tmp`, deleted
   after 10 days (KB0022439). Use it inside jobs.
+- **Big Red 200 `/tmp` is memory, not disk.** **Observed 2026-12-02** on a
+  Big Red 200 compute node in the `debug` partition with `df -h /tmp` and
+  `echo $TMPDIR` inside a batch job: the job started with `TMPDIR=/tmp`, and
+  `/tmp` is a 126 GB `tmpfs`, which is held in memory.
+  Tools that honor `TMPDIR` (sort, samtools, many genomics pipelines) then
+  write their temporary files into RAM, and several jobs packed on one node
+  share it. For tools with large temporary files, set
+  `TMPDIR=/N/scratch/<user>/tmp/$SLURM_JOB_ID` (create it first) in the
+  batch script, and remove it at the end of the job.
 - **Large temporary files from tools on a login node:** **Practice:** set
   `TMPDIR=/N/scratch/<user>/tmp` (create it first) for tools that write big
   temporary files, such as R, pip, or conda. Every user on a login node

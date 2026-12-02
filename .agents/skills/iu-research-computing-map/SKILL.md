@@ -171,6 +171,7 @@ quotas with `quota` on a login node rather than trusting a size here.
 | Slate-Project | `/N/project/<project>` | Up to 120 TiB without fee (KB0022586) | None (KB0022439) | 180 days after an incomplete annual review; class allocations 30 days after expiry (KB0022423) |
 | Slate-Scratch | `/N/scratch/<user>` | Up to 100 TiB (KB0025317) | None (KB0022439) | Files unaccessed for 30 days; oldest first when the system passes 80% full (KB0025317) |
 | Quartz local scratch | `/tmp` on a node | 1.7 TB (KB0022439) | None | Files older than 10 days (KB0022439) |
+| Big Red 200 node `/tmp` | `/tmp` on a node; `TMPDIR` points here in jobs | 126 GB `tmpfs` held in memory, not disk (Observed 2026-12-02 with `df -h /tmp` in a batch job) | None | Held in memory; use Slate-Scratch for large temporary files |
 | Geode-Project | Mounted on clusters and campus | Up to 10 TB (KB0022439) | Not backed up; daily snapshots kept 30 days (KB0023373, KB0024967) | 180 days after the account is disabled (KB0023373) |
 | SDA | HSI, HTAR, SFTP, Globus | 50 TB (KB0024406) | Two tape copies at two sites (KB0024406) | Never while the owner's account is valid (KB0024406). Deletions are permanent (KB0024366). |
 
