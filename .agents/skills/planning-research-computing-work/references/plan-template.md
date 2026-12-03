@@ -68,6 +68,12 @@ Date: <YYYY-MM-DD>. Re-check access and quotas if this plan is older than a quar
 - [ ] `describe-cluster.sh` on each cluster
 - [ ] `quota` for each storage space
 - [ ] One small test job, with its working directory checked by `squeue -o "%Z"`
+
+## Jobs and transfers started
+
+| Cluster or service | ID | Purpose | Submitted |
+| --- | --- | --- | --- |
+| <Quartz / Big Red 200 / Globus> | <job or task ID> | <e.g. step 1 of the chain> | <YYYY-MM-DD> |
 ```
 
 Notes on filling it in:
@@ -76,6 +82,9 @@ Notes on filling it in:
   on the system before writing it.
 - The HTAR 68 GB member limit is in KB0023281. Files above it go to the SDA
   with HSI or Globus instead.
+- An agent lists every job and transfer it starts under "Jobs and transfers
+  started", and cancels only those. `squeue` cannot say which jobs an agent
+  started; see "Monitor and cancel" in `submitting-hpc-jobs`.
 - A PHI plan follows the PHI rules in `iu-research-computing-map` and the
   storage steps in `storing-and-moving-research-data`. Name both in the plan.
 
