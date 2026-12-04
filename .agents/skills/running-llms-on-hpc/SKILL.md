@@ -84,8 +84,13 @@ command with `LLM_BASE_URL` and `OPENAI_BASE_URL` pointing at it, and stops
 the server when the command ends:
 
 ```bash
-sbatch -A <slurm-account-name> llm-server.sbatch gpt-oss-20b python3 my_batch.py
+job=$(sbatch --parsable -A <slurm-account-name> llm-server.sbatch gpt-oss-20b python3 my_batch.py)
 ```
+
+Every job from this script is named `llm-server`, so the name does not say
+which run is yours. To stop it early, cancel by the ID in `$job`, never with
+`scancel -n llm-server`. The `submitting-hpc-jobs` skill says which jobs an
+agent may cancel.
 
 **Observed 2026-10-22** on `h100-debug`, submitted with `-p h100-debug`:
 the script served `gpt-oss-20b` after 7 seconds, and a chat completion
@@ -157,8 +162,14 @@ background inside it:
 srun -p h100-debug -A <slurm-account-name> --gpus-per-node 1 --cpus-per-task 24 --mem 160G --time 1:00:00 --pty bash
 module load hpc_llm/gpu
 llama-server -m "$QUANTIZED_MODEL_PATH/gpt-oss-20b/gpt-oss-20b_Q4_K_M.gguf" --port 8080 -ngl 999 &
+server=$!
 curl -s http://127.0.0.1:8080/v1/models
+kill $server    # when done
 ```
+
+**Practice:** stop the server by the PID saved in `server`, not with
+`pkill llama-server`. A GPU node can be shared, and `pkill` would also stop
+another job's server running under your account.
 
 `h100-debug` allows one hour (`submitting-hpc-jobs`). Use `h100-single` for
 longer runs.

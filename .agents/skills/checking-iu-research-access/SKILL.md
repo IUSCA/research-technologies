@@ -50,6 +50,11 @@ The KB does not mention connection sharing. It does close SSH connections
 idle for 60 minutes (KB0023985). Do not add keepalives to defeat that limit.
 When the shared connection drops, ask the person to log in again.
 
+**Practice:** the shared connection is the person's, opened with their Duo
+login. An agent never closes it with `ssh -O exit` or `ssh -O stop`, and does
+not delete the `~/.ssh/cm-*` socket. Closing it ends the person's own session
+and any agent's commands still using it. If it seems stuck, ask the person.
+
 **Observed 2026-10-02**, Quartz: the shared connection worked after one
 interactive login with Duo Push. `ssh -O check quartz.uits.iu.edu` reports
 whether it is still open. With no shared connection, Quartz refused with

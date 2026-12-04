@@ -263,6 +263,10 @@ Log in at `https://globus.iu.edu` as Indiana University, with Duo
 - Options include sync, delete at destination, preserve times, and skip
   errors. Integrity checking is on unless you disable it (KB0025535).
 - Transfers can be scheduled and repeated (KB0025535).
+- **Practice:** an agent cancels or edits only transfers it started, by task
+  ID. The person's own transfers and schedules, such as a recurring archive
+  to the SDA, are theirs to change. `submitting-hpc-jobs` gives the same rule
+  for Slurm jobs.
 - A personal computer becomes a collection with Globus Connect Personal.
   Name it like `<username>#my_laptop` (KB0025535).
 - Geode collections are High Assurance and do not allow bookmarks

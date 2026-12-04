@@ -46,6 +46,12 @@ ends both (KB0023162). Disconnected sessions end after seven days of
 inactivity (KB0023170). All sessions end at 7am on maintenance day, the second
 Sunday of each month (KB0023170).
 
+**Practice:** the RED session is the person's, not an agent's. Ending it or
+logging it out closes every application in it, along with unsaved work. An
+agent does not end, log out, or kill processes in a session it did not start.
+When a fix needs that, such as "End existing session" below, the agent tells
+the person and they do it.
+
 ## Limits on a shared node
 
 Each user may use at most 100 GB of RAM across the session (KB0023170). Past
@@ -179,7 +185,7 @@ systems (KB0025747).
 | "Server refused the connection" | Five failed logins block you for one hour | KB0023231 |
 | Immediate timeout | SSH port not set to 22 | KB0023231 |
 | "SSH connection succeeded, but the ThinLinc server connection failed", or a session bus error | `.bashrc` prepends to `PATH`, often from `conda init` | KB0023231, KB0022379 |
-| Blank blue screen or stuck at "step X of Y" | Restart client, choose Advanced, End existing session | KB0023231 |
+| Blank blue screen or stuck at "step X of Y" | The person restarts the client, chooses Advanced, and selects End existing session; it closes their open applications | KB0023231 |
 | `.ICEauthority` error, missing icons, crashes | Home quota full; empty Trash, run `quota` | KB0023231 |
 | Full screen hides controls | Press F8, deselect Full screen | KB0023231 |
 | `thindrives` empty | Run `tl-mount-verbose.sh`, or log out and back in | KB0023231 |

@@ -266,12 +266,29 @@ efficiently than many separate jobs (KB0023513).
 | Your pending jobs in a partition | `squeue -u <username> -p general -t PENDING` | KB0023298 |
 | One job, all fields | `squeue -j <jobid> -o %all` | KB0023298 |
 | Cancel one job | `scancel <jobid>` | KB0023298 |
-| Cancel by name | `scancel -n <job_name>` | KB0023298 |
-| Cancel all your jobs | `scancel -u <username>` | KB0023298 |
+| Cancel by name (a person's command, not an agent's) | `scancel -n <job_name>` | KB0023298 |
+| Cancel all your jobs (a person's command, not an agent's) | `scancel -u <username>` | KB0023298 |
 | Partitions and limits | `sinfo`, or `sinfo -No "%10P %8N %4c %7m %10l %.6t"` | KB0023298 |
 | Estimated start of pending jobs | `squeue -u <username> --start` | Observed 2026-10-02, Quartz |
 | Your fair share on each account | `sshare -U` | Observed 2026-10-02, Quartz |
 | Working directory of your jobs | `squeue -u <username> -o "%.10i %Z"` | Observed 2026-10-02, Quartz |
+
+**Practice:** an agent cancels only jobs it submitted, one job ID at a
+time. The person's account also runs jobs they submitted by hand and jobs from
+other agent sessions, and Slurm cannot tell these apart. `scancel -u` cancels
+all of them. `scancel -n` matches every job with that name, and scripts often
+reuse a fixed name. So:
+
+- Record each job ID when submitting, from `sbatch --parsable` as in "Job
+  chains and failure email", with the cluster. Quartz and Big Red 200 number
+  jobs separately.
+- Keep the IDs where a later session can find them, such as the plan from the
+  `planning-research-computing-work` skill. `squeue` cannot say which jobs an
+  agent started.
+- Before cancelling, check the ID with `squeue -j <jobid>` and confirm its
+  name and submit time match the job you mean.
+- For any other job, and for `scancel -u` or `-n`, show the person the
+  command and let them decide.
 
 **Practice:** Slurm uses fair share, so heavy recent use on an account lowers
 the priority of its next jobs. A priority boost that HPS grants is used with
@@ -342,7 +359,7 @@ on the cause, not the message.
 | All jobs stopped working in July | The RT Project was not renewed; Slurm accounts deactivate after the renewal window | KB0024132 |
 | A process on the login node vanished | It exceeded 20 minutes of CPU time | KB0022436 |
 | "No space left on device" on a login node, outside your own space | That node's `/` or `/tmp` is full. Check with `df -h / /tmp`. Report it to HPS with the host name from `hostname`, and set `TMPDIR` to scratch meanwhile | Practice |
-| A job pending with reason `DependencyNeverSatisfied` | An earlier job in its chain failed or was cancelled. Cancel it, or submit with `--kill-on-invalid-dep=yes` | Observed 2026-11-05, Quartz |
+| A job pending with reason `DependencyNeverSatisfied` | An earlier job in its chain failed or was cancelled. Cancel it if you submitted the chain, otherwise tell the person. Submit with `--kill-on-invalid-dep=yes` next time | Observed 2026-11-05, Quartz |
 | A RED process vanished | The session exceeded 100 GB of RAM | KB0023170 |
 | SSH session dropped | Idle for 60 minutes | KB0023985 |
 | Files missing from scratch | Not accessed for 30 days, or the file system passed 80% full | KB0022439, KB0025317 |
